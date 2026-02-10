@@ -1,0 +1,126 @@
+/* Reset & Base Styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body,
+html {
+  width: 100%;
+  height: 100%;
+  background-color: #050505; /* Deep black background */
+  color: white;
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  overflow-x: hidden; /* Prevent horizontal scroll */
+}
+
+/* Ensure body is flex column to push footer down */
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+main {
+  padding-top: 80px; /* Space for fixed nav */
+  flex: 1; /* Pushes footer down */
+}
+
+a {
+  text-decoration: none;
+  color: white;
+  transition: color 0.3s ease;
+}
+
+ul {
+  list-style: none;
+}
+
+/* --- Generic Animated Classes --- */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* --- Loading Overlay --- */
+#loading-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: #000000;
+  z-index: 9999;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition:
+    opacity 0.8s ease-out,
+    visibility 0.8s ease-out;
+}
+
+#loading-overlay.hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+/* Eclipse Container */
+.eclipse-container {
+  position: relative;
+  width: 200px;
+  height: 200px;
+  transform: translateZ(0);
+}
+
+.eclipse-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* Diamond Ring Effect */
+.diamond-ring {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  background-color: white;
+  border-radius: 50%;
+  box-shadow:
+    0 0 10px 2px rgba(255, 255, 255, 1),
+    0 0 20px 10px rgba(255, 255, 255, 0.8),
+    0 0 40px 20px rgba(255, 255, 255, 0.5),
+    -10px 0 30px 5px rgba(255, 255, 255, 0.3),
+    10px 0 30px 5px rgba(255, 255, 255, 0.3);
+
+  top: 50%;
+  left: 50%;
+  margin-top: -3px;
+  margin-left: -3px;
+
+  transform: rotate(-90deg) translateX(40px) rotate(90deg) scale(1.5);
+  animation: orbitDiamond 1.2s cubic-bezier(0.7, 0, 0.3, 1) forwards;
+}
+
+@keyframes orbitDiamond {
+  0% {
+    transform: rotate(-90deg) translate(40px) rotate(90deg) scale(0.8);
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+    transform: rotate(-90deg) translate(40px) rotate(90deg) scale(1.5);
+  }
+  100% {
+    /* 5 o'clock is 60deg */
+    transform: rotate(60deg) translate(40px) rotate(-60deg) scale(1);
+    opacity: 1;
+  }
+}

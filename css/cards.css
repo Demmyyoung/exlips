@@ -1,0 +1,112 @@
+/* --- Product Cards --- */
+.product-card {
+  background: rgba(20, 20, 20, 0.9);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 20px;
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  z-index: 1;
+}
+
+/* Travelling Light Border Effect */
+.product-card::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 150%;
+  height: 150%;
+  background: conic-gradient(
+    transparent 270deg,
+    rgba(255, 255, 255, 0.8) 310deg,
+    transparent 360deg
+  );
+  transform: translate(-50%, -50%);
+  z-index: -2;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+}
+
+/* Inner cover to hide center of gradient */
+.product-card::after {
+  content: "";
+  position: absolute;
+  inset: 2px;
+  /* Border width */
+  background: #111;
+  /* Match visual background */
+  z-index: -1;
+}
+
+.product-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  border-color: transparent;
+}
+
+.product-card:hover::before {
+  opacity: 1;
+  /* Match loading screen: 1.2s, custom easing, stop at end */
+  animation: borderSpin 1.2s cubic-bezier(0.7, 0, 0.3, 1) forwards;
+}
+
+/* Updated Animation to stop at bottom right */
+@keyframes borderSpin {
+  from {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+  to {
+    /* Rotate to bring the beam to bottom-right (approx 185deg shift from top-left start) */
+    transform: translate(-50%, -50%) rotate(185deg);
+  }
+}
+
+.product-image {
+  width: 100%;
+  height: 300px;
+  background-color: #111;
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.product-image img {
+  max-width: 100%;
+  max-height: 100%;
+  transition: transform 0.5s ease;
+}
+
+.product-card:hover .product-image img {
+  transform: scale(1.1);
+}
+
+.product-info h3 {
+  font-size: 1.2rem;
+  margin-bottom: 10px;
+  font-weight: 400;
+}
+
+.product-info .price {
+  font-size: 1.1rem;
+  color: #ccc;
+  margin-bottom: 15px;
+  display: block;
+}
+
+/* Responsive Grid Adjustments */
+@media screen and (max-width: 768px) {
+  .product-card {
+    padding: 10px;
+  }
+
+  .product-image {
+    height: 200px;
+  }
+}

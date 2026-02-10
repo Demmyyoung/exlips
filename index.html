@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exlips | Eclipse The Ordinary</title>
+    <link rel="stylesheet" href="css/main.css">
+</head>
+
+<body>
+
+    <!-- Loading Overlay -->
+    <div id="loading-overlay">
+        <div class="eclipse-container">
+            <svg class="eclipse-svg" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <filter id="corona-glow" x="-50%" y="-50%" width="200%" height="200%">
+                        <feGaussianBlur stdDeviation="3.5" result="coloredBlur" />
+                        <feMerge>
+                            <feMergeNode in="coloredBlur" />
+                            <feMergeNode in="SourceGraphic" />
+                        </feMerge>
+                    </filter>
+                </defs>
+                <circle cx="100" cy="100" r="40" fill="#050505" stroke="white" stroke-width="1.5"
+                    filter="url(#corona-glow)" class="eclipse-circle" />
+            </svg>
+            <div class="diamond-ring"></div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main>
+        <section class="hero-section">
+            <h1 class="hero-title">Exlips</h1>
+            <p class="hero-subtitle">Eclipse The Ordinary.</p>
+            <a href="store.html" class="btn">Shop The Collection</a>
+        </section>
+    </main>
+
+    <!-- Navigation Script -->
+    <script src="nav.js"></script>
+    <script src="footer.js"></script>
+    <!-- Main Logic -->
+    <script src="script.js"></script>
+</body>
+
+</html>

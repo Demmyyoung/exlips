@@ -1,0 +1,45 @@
+/* --- About Page --- */
+.about-container {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 100px 20px;
+  text-align: center;
+}
+
+.about-title {
+  font-size: 3rem;
+  margin-bottom: 40px;
+  text-transform: uppercase;
+  letter-spacing: 5px;
+}
+
+.about-text {
+  font-size: 1.2rem;
+  line-height: 1.8;
+  color: #ccc;
+  margin-bottom: 30px;
+}
+
+.highlight {
+  color: white;
+  font-weight: bold;
+}
+
+.signature {
+  margin-top: 60px;
+  font-style: italic;
+  font-family: serif;
+  font-size: 2rem;
+  opacity: 0.6;
+}
+
+@media screen and (max-width: 768px) {
+  .about-title {
+    font-size: 2rem;
+    margin-bottom: 30px;
+  }
+
+  .about-container {
+    padding: 60px 20px 20px;
+  }
+}

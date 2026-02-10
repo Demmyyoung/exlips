@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Store | Exlips</title>
+    <link rel="stylesheet" href="css/main.css">
+</head>
+</head>
+
+<body>
+
+    <!-- Main Content -->
+    <main>
+        <div class="store-container">
+            <h1 class="section-title">The Collection</h1>
+
+            <div class="product-grid" id="product-grid">
+                <!-- Products will be injected by JS or hardcoded for now -->
+                <!-- Product 1 -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <!-- Placeholder using text or SVG if no images -->
+                        <span style="color:#333; font-size: 3rem;">T-Shirt 01</span>
+                    </div>
+                    <div class="product-info">
+                        <h3>Eclipse Tee - Void</h3>
+                        <span class="price">$45.00</span>
+                        <button class="add-to-cart-btn"
+                            onclick="addToCart({id: 1, name: 'Eclipse Tee - Void', price: 45.00})">Add to Cart</button>
+                    </div>
+                </div>
+
+                <!-- Product 2 -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <span style="color:#333; font-size: 3rem;">Hoodie 01</span>
+                    </div>
+                    <div class="product-info">
+                        <h3>Shadow Hoodie</h3>
+                        <span class="price">$85.00</span>
+                        <button class="add-to-cart-btn"
+                            onclick="addToCart({id: 2, name: 'Shadow Hoodie', price: 85.00})">Add to Cart</button>
+                    </div>
+                </div>
+
+                <!-- Product 3 -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <span style="color:#333; font-size: 3rem;">Cap 01</span>
+                    </div>
+                    <div class="product-info">
+                        <h3>Corona Cap</h3>
+                        <span class="price">$30.00</span>
+                        <button class="add-to-cart-btn"
+                            onclick="addToCart({id: 3, name: 'Corona Cap', price: 30.00})">Add to Cart</button>
+                    </div>
+                </div>
+
+                <!-- Product 4 -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <span style="color:#333; font-size: 3rem;">T-Shirt 02</span>
+                    </div>
+                    <div class="product-info">
+                        <h3>Totality Tee</h3>
+                        <span class="price">$50.00</span>
+                        <button class="add-to-cart-btn"
+                            onclick="addToCart({id: 4, name: 'Totality Tee', price: 50.00})">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="nav.js"></script>
+    <script src="footer.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>
